@@ -15,9 +15,7 @@ import (
 	"github.com/taigrr/teaqlite/internal/version"
 )
 
-var (
-	dbPath string
-)
+var dbPath string
 
 var rootCmd = &cobra.Command{
 	Use:   "teaqlite [database.db]",

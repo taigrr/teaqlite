@@ -403,7 +403,8 @@ func (m *TableDataModel) View() string {
 	content.WriteString("\n")
 
 	if m.searching {
-		content.WriteString("\nSearch: " + m.searchInput.View())
+		content.WriteString("\nSearch: ")
+		content.WriteString(m.searchInput.View())
 		content.WriteString("\n")
 	} else if m.searchInput.Value() != "" {
 		fmt.Fprintf(&content, "\nFiltered by: %s (%d/%d rows)",
@@ -420,14 +421,14 @@ func (m *TableDataModel) View() string {
 		content.WriteString("No data found")
 	} else {
 		// Show column headers
-		headerRow := ""
+		var headerRow strings.Builder
 		for i, col := range m.Shared.Columns {
 			if i > 0 {
-				headerRow += " | "
+				headerRow.WriteString(" | ")
 			}
-			headerRow += TruncateString(col, 15)
+			headerRow.WriteString(TruncateString(col, 15))
 		}
-		content.WriteString(TitleStyle.Render(headerRow))
+		content.WriteString(TitleStyle.Render(headerRow.String()))
 		content.WriteString("\n")
 
 		// Show data rows with scrolling within current page
@@ -446,18 +447,18 @@ func (m *TableDataModel) View() string {
 
 		for i := startIdx; i < endIdx; i++ {
 			row := m.Shared.FilteredData[i]
-			rowStr := ""
+			var rowStr strings.Builder
 			for j, cell := range row {
 				if j > 0 {
-					rowStr += " | "
+					rowStr.WriteString(" | ")
 				}
-				rowStr += TruncateString(cell, 15)
+				rowStr.WriteString(TruncateString(cell, 15))
 			}
 
 			if i == m.selectedRow {
-				content.WriteString(SelectedStyle.Render("> " + rowStr))
+				content.WriteString(SelectedStyle.Render("> " + rowStr.String()))
 			} else {
-				content.WriteString(NormalStyle.Render("  " + rowStr))
+				content.WriteString(NormalStyle.Render("  " + rowStr.String()))
 			}
 			content.WriteString("\n")
 		}

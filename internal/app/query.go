@@ -469,14 +469,14 @@ func (m *QueryModel) View() string {
 	// Results
 	if len(m.results) > 0 {
 		// Column headers
-		headerRow := ""
+		var headerRow strings.Builder
 		for i, col := range m.columns {
 			if i > 0 {
-				headerRow += " | "
+				headerRow.WriteString(" | ")
 			}
-			headerRow += TruncateString(col, 15)
+			headerRow.WriteString(TruncateString(col, 15))
 		}
-		content.WriteString(TitleStyle.Render(headerRow))
+		content.WriteString(TitleStyle.Render(headerRow.String()))
 		content.WriteString("\n")
 
 		// Data rows with scrolling
@@ -495,18 +495,18 @@ func (m *QueryModel) View() string {
 				continue
 			}
 			row := m.results[i]
-			rowStr := ""
+			var rowStr strings.Builder
 			for j, cell := range row {
 				if j > 0 {
-					rowStr += " | "
+					rowStr.WriteString(" | ")
 				}
-				rowStr += TruncateString(cell, 15)
+				rowStr.WriteString(TruncateString(cell, 15))
 			}
 
 			if i == m.selectedRow && !m.FocusOnInput {
-				content.WriteString(SelectedStyle.Render("> " + rowStr))
+				content.WriteString(SelectedStyle.Render("> " + rowStr.String()))
 			} else {
-				content.WriteString(NormalStyle.Render("  " + rowStr))
+				content.WriteString(NormalStyle.Render("  " + rowStr.String()))
 			}
 			content.WriteString("\n")
 		}

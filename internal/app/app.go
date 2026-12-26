@@ -17,10 +17,10 @@ const (
 	PageSize = 20
 )
 
-var lastID int64
+var lastID atomic.Int64
 
 func nextID() int {
-	return int(atomic.AddInt64(&lastID, 1))
+	return int(lastID.Add(1))
 }
 
 func quoteIdentifier(identifier string) string {

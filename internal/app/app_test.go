@@ -350,7 +350,7 @@ func TestSharedDataPagination(t *testing.T) {
 	db := createTestDB(t)
 
 	// Insert enough rows to test pagination
-	for i := 0; i < 25; i++ {
+	for i := range 25 {
 		_, err := db.Exec("INSERT INTO users (name, email) VALUES (?, ?)",
 			"User"+string(rune('A'+i)), "user@example.com")
 		if err != nil {

@@ -371,7 +371,8 @@ func (m *TableListModel) View() string {
 	content.WriteString("\n")
 
 	if m.searching {
-		content.WriteString("\nSearch: " + m.searchInput.View())
+		content.WriteString("\nSearch: ")
+		content.WriteString(m.searchInput.View())
 		content.WriteString("\n")
 	} else if m.searchInput.Value() != "" {
 		fmt.Fprintf(&content, "\nFiltered by: %s (%d/%d tables)",

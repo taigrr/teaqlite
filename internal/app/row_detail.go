@@ -167,10 +167,11 @@ func (m *RowDetailModel) View() string {
 		value := row[i]
 		// Calculate available width for value display
 		// Account for column name, ": ", and indentation
-		availableWidth := m.Shared.Width - len(col) - 4 // 4 for ": " and "> " prefix
-		if availableWidth < 20 {
-			availableWidth = 20 // Minimum width
-		}
+		availableWidth := max(
+			// 4 for ": " and "> " prefix
+			m.Shared.Width-len(col)-4,
+			// Minimum width
+			20)
 
 		if len(value) > availableWidth {
 			// Wrap long values

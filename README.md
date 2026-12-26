@@ -55,36 +55,36 @@ teaqlite sample.db
 
 ### Table List
 
-| Key       | Action         |
-| --------- | -------------- |
-| `↑`/`k`   | Move up        |
-| `↓`/`j`   | Move down      |
-| `←`/`h`   | Previous page  |
-| `→`/`l`   | Next page      |
-| `enter`   | Open table     |
-| `/`       | Search tables  |
-| `gg`      | Jump to start  |
-| `G`       | Jump to end    |
-| `s`       | SQL query mode |
-| `r`       | Refresh        |
-| `esc`     | Clear filter   |
+| Key     | Action         |
+| ------- | -------------- |
+| `↑`/`k` | Move up        |
+| `↓`/`j` | Move down      |
+| `←`/`h` | Previous page  |
+| `→`/`l` | Next page      |
+| `enter` | Open table     |
+| `/`     | Search tables  |
+| `gg`    | Jump to start  |
+| `G`     | Jump to end    |
+| `s`     | SQL query mode |
+| `r`     | Refresh        |
+| `esc`   | Clear filter   |
 
 ### Table Data
 
-| Key       | Action          |
-| --------- | --------------- |
-| `↑`/`k`   | Move up         |
-| `↓`/`j`   | Move down       |
-| `←`/`h`   | Previous page   |
-| `→`/`l`   | Next page       |
-| `enter`   | View row detail |
-| `/`       | Search data     |
-| `gg`      | Jump to start   |
-| `G`       | Jump to end     |
-| `q`       | Back to tables  |
-| `esc`     | Back to tables  |
-| `s`       | SQL query mode  |
-| `r`       | Refresh         |
+| Key     | Action          |
+| ------- | --------------- |
+| `↑`/`k` | Move up         |
+| `↓`/`j` | Move down       |
+| `←`/`h` | Previous page   |
+| `→`/`l` | Next page       |
+| `enter` | View row detail |
+| `/`     | Search data     |
+| `gg`    | Jump to start   |
+| `G`     | Jump to end     |
+| `q`     | Back to tables  |
+| `esc`   | Back to tables  |
+| `s`     | SQL query mode  |
+| `r`     | Refresh         |
 
 ### Row Detail
 
@@ -98,8 +98,8 @@ teaqlite sample.db
 
 ### SQL Query Mode
 
-| Key     | Action          |
-| ------- | --------------- |
+| Key     | Action           |
+| ------- | ---------------- |
 | `enter` | Execute query    |
 | `esc`   | Back to tables   |
 | `↑`/`k` | Navigate results |
