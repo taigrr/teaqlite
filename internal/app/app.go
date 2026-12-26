@@ -546,11 +546,21 @@ var (
 
 // Utility functions
 
+// TruncateString limits text to maxLen Unicode code points, including the ellipsis.
+// Non-positive limits return an empty string.
 func TruncateString(s string, maxLen int) string {
-	if len(s) <= maxLen {
+	if maxLen <= 0 {
+		return ""
+	}
+	characters := []rune(s)
+	if len(characters) <= maxLen {
 		return s
 	}
-	return s[:maxLen-3] + "..."
+	const ellipsis = "..."
+	if maxLen <= len(ellipsis) {
+		return ellipsis[:maxLen]
+	}
+	return string(characters[:maxLen-len(ellipsis)]) + ellipsis
 }
 
 func WrapText(text string, width int) []string {

@@ -19,6 +19,14 @@ func TestTruncateString(t *testing.T) {
 		{"needs truncation", "hello world", 8, "hello..."},
 		{"empty string", "", 5, ""},
 		{"min truncation", "abcdef", 4, "a..."},
+		{"unicode fits", "café", 4, "café"},
+		{"unicode truncated", "éééééé", 5, "éé..."},
+		{"emoji truncated", "😀😀😀😀😀😀", 5, "😀😀..."},
+		{"three characters", "abcdef", 3, "..."},
+		{"two characters", "abcdef", 2, ".."},
+		{"one character", "abcdef", 1, "."},
+		{"zero characters", "abcdef", 0, ""},
+		{"negative limit", "abcdef", -1, ""},
 	}
 
 	for _, tt := range tests {
